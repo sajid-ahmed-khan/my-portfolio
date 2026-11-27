@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajid Ahmed Khan - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* General Setup */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 23, 42, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 16px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 0;
+        }
+
+        .hero h3 { font-size: 22px; color: var(--text-muted); margin-bottom: 10px; }
+        .hero h1 { font-size: 55px; font-weight: 700; margin-bottom: 15px; line-height: 1.2; }
+        .hero span { color: var(--accent); }
+        .hero p { max-width: 700px; color: var(--text-muted); margin-bottom: 30px; font-size: 18px; }
+
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: var(--bg-color);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: 2px solid var(--accent);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        /* Section Styling */
+        section { padding: 80px 10%; }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 60px;
+            color: var(--accent);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        /* Image Styling */
+        .about-img img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .about-text { max-width: 600px; }
+        .about-text p { margin-bottom: 15px; color: var(--text-muted); }
+
+        /* Experience & Education Grid */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .timeline-item h3 { font-size: 20px; margin-bottom: 5px; }
+        .timeline-item h4 { font-size: 16px; color: var(--accent); margin-bottom: 10px; }
+        .timeline-item span { font-size: 14px; color: var(--text-muted); display: block; margin-bottom: 15px; }
+        .timeline-item p { font-size: 14px; color: var(--text-muted); }
+        .timeline-item ul { list-style: disc; padding-left: 18px; }
+        .timeline-item ul li { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+
+        /* Updated Skills Section (2-Column Layout) */
+        .skills-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-column {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .skill-column h3 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .skill-column ul {
+            list-style: none;
+        }
+
+        .skill-column ul li {
+            margin-bottom: 15px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-main);
+        }
+
+        .skill-column ul li i {
+            color: var(--accent);
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .project-card h3 { margin-bottom: 10px; color: #fff; }
+        .project-card .tech-stack { font-size: 13px; color: var(--accent); margin-bottom: 15px; font-weight: 500; }
+        .project-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+
+        .project-link {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: auto;
+            display: inline-block;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .contact-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            min-width: 250px;
+        }
+
+        .contact-box i { font-size: 24px; color: var(--accent); margin-bottom: 15px; }
+        .contact-box h4 { margin-bottom: 5px; }
+        .contact-box p { color: var(--text-muted); font-size: 14px; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #020617;
+            color: #64748b;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            section { padding: 60px 20px; }
+            .about-content { flex-direction: column; text-align: center; }
+            .skills-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h3>Hello, I'm</h3>
+        <h1>SAJID AHMED KHAN</h1>
+        <h3>Software Trainer &amp; Data / ML Developer</h3>
+        <p>CSE graduate with 3 years of experience in software training and technical documentation, skilled in Python, SQL, and machine learning. Building data-driven solutions and clear, user-friendly software.</p>
+
+        <div class="btn-group">
+            <a href="#contact" class="btn">Hire Me</a>
+
+            <a href="Sajid CV Resume.pdf" download class="btn btn-outline">
+                <i class="fas fa-download"></i> Download CV
+            </a>
+
+            <a href="https://github.com/sajid-ahmed-khan" target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+
+            <a href="https://linkedin.com/in/khan-sajid-ahmed" target="_blank" class="btn btn-outline">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+
+            <div class="about-img">
+                <img src="profile.jpg" alt="Sajid Ahmed Khan">
+            </div>
+
+            <div class="about-text">
+                <p>
+                    I am a <strong>Computer Science &amp; Engineering graduate</strong> with 3 years of experience in software training and technical documentation. Currently, I work as a Software Trainer on the <strong>VCMIS Training Project</strong> at Prime Tech Solutions, delivering hands-on training and coordinating zone-wise schedules with the project team.
+                </p>
+                <p>
+                    On the technical side, I work with <strong>Python, SQL, and Machine Learning</strong>. I built a customer churn prediction model, designed database and backend systems with Oracle PL/SQL and FastAPI, and co-developed a quantum graph neural network for fraud detection for my thesis.
+                </p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Education</h2>
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+                <h4>American International University-Bangladesh</h4>
+                <span>CGPA 3.36 / 4.00</span>
+                <p>Thesis on a hybrid quantum-classical graph neural network for fraud detection. Active in programming and development projects.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Higher Secondary Certificate (HSC)</h3>
+                <h4>Sheikhpara Dukhi Mahmud Degree College</h4>
+                <span>2020 | GPA 5.00</span>
+                <p>Science Group. Achieved outstanding results.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Secondary School Certificate (SSC)</h3>
+                <h4>Basantapur Secondary School</h4>
+                <span>2017 | GPA 5.00</span>
+                <p>Science Group. Achieved outstanding results.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline-grid">
+            <div class="timeline-item">
+                <h3>Software Trainer, VCMIS Training Project</h3>
+                <h4>Prime Tech Solutions Ltd. (AVCB, Phase-III)</h4>
+                <span>July 2026 - Present &bull; Funded by UNDP, EU &amp; LGD Bangladesh</span>
+                <ul>
+                    <li>Deliver VCMIS training sessions and practical demonstrations for assigned batches.</li>
+                    <li>Guide participants through software workflows with hands-on exercises.</li>
+                    <li>Prepare progress updates and reports after each batch.</li>
+                    <li>Coordinate with the Logistics Associate and project management team on zone-wise training schedules.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Software Trainer</h3>
+                <h4>Eazyturn LLC (Sister concern of T3 Communications Limited)</h4>
+                <span>Nov 2023 - June 2026</span>
+                <ul>
+                    <li>Developed and delivered training modules and hands-on workshops on cloud-based web software for staff and end-users.</li>
+                    <li>Mentored new employees by evaluating software proficiency, giving feedback, and writing detailed user manuals.</li>
+                    <li>Led workflow sessions to align software adoption with operational goals.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>WordPress Developer Intern</h3>
+                <h4>Bangla Clamore</h4>
+                <span>Nov 2025 - Jan 2026</span>
+                <ul>
+                    <li>Developed responsive corporate websites following design specifications.</li>
+                    <li>Documented technical processes and codebases for the team.</li>
+                    <li>Completed 47 tasks across 3 Agile sprints with a 97.8% success rate.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <h3>Junior Content Designer</h3>
+                <h4>Freesia Beauty</h4>
+                <span>July 2024 - Feb 2025</span>
+                <p>Specialized in creating compelling user-centric content with UI/UX design. Collaborated with marketing teams to enhance customer journeys.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: #162032;">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-wrapper">
+
+            <div class="skill-column">
+                <h3>Core Logic & ML</h3>
+                <ul>
+                    <li><i class="fab fa-python"></i> <strong>Python</strong> (FastAPI, Pandas, NumPy, Matplotlib)</li>
+                    <li><i class="fab fa-windows"></i> <strong>C#</strong> (.NET Framework, ASP.NET Web API)</li>
+                    <li><i class="fas fa-brain"></i> <strong>Machine Learning</strong> (Scikit-Learn, SVM, QGNN)</li>
+                    <li><i class="fab fa-js"></i> <strong>JavaScript</strong> (React, Next.js, Node.js)</li>
+                    <li><i class="fas fa-code"></i> <strong>Java & C++</strong></li>
+                </ul>
+            </div>
+
+            <div class="skill-column">
+                <h3>Databases, Web & Tools</h3>
+                <ul>
+                    <li><i class="fas fa-database"></i> <strong>Databases:</strong> SQL Server, MySQL</li>
+                    <li><i class="fas fa-server"></i> <strong>Oracle:</strong> PL/SQL</li>
+                    <li><i class="fas fa-globe"></i> <strong>Web:</strong> HTML, CSS, WordPress</li>
+                    <li><i class="fab fa-git-alt"></i> <strong>Tools:</strong> Git/GitHub, REST API, MS Excel</li>
+                    <li><i class="fas fa-chalkboard-teacher"></i> <strong>Training:</strong> Curriculum Design, User Manuals</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div>
+                    <span class="badge">Thesis &amp; Research</span>
+                    <h3>Heterophily-Aware Quantum GNN (H-QGNN)</h3>
+                    <p class="tech-stack">Python • Quantum Circuits • Graph Neural Networks</p>
+                    <p>Co-developed a hybrid quantum-classical architecture to detect malicious workers on the Tolokers Crowdsourcing Dataset (11,758 nodes, 519,000 edges). Ranked 4th of 14 established GNN models with an AUC-ROC of 0.8339 and 71.49% recall under 10-fold cross-validation.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Telco Customer Churn Prediction</h3>
+                    <p class="tech-stack">Python • Scikit-Learn (SVM) • Pandas • NumPy • Matplotlib</p>
+                    <p>End-to-end machine learning project: data cleaning, feature engineering, and exploratory analysis, followed by an SVM classification model to predict customer churn, with Matplotlib visualizations of key insights.</p>
+                </div>
+                <a href="https://github.com/sajid-ahmed-khan/Telco-Customer-Churn-Prediction" target="_blank" class="project-link">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Car Parking Management System</h3>
+                    <p class="tech-stack">Oracle PL/SQL • Oracle Database</p>
+                    <p>Oracle database system for real-time parking allocation and dynamic billing, with PL/SQL automation for occupancy tracking and reporting.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Event Management System</h3>
+                    <p class="tech-stack">Python • FastAPI • REST API</p>
+                    <p>Console-based UI coupled with a fast REST API for managing events, with endpoints for creating, updating, and querying events and automatic data validation.</p>
+                </div>
+                <a href="https://github.com/sajid-ahmed-khan/Event-Mangement-System" target="_blank" class="project-link">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Online Auction API</h3>
+                    <p class="tech-stack">ASP.NET Web API • Entity Framework • SQL Server</p>
+                    <p>Backend API service developed for an online auction platform handling user bids and items.</p>
+                </div>
+                <a href="https://github.com/sajid-ahmed-khan/Online-Auction-API" target="_blank" class="project-link">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Pharmacy Management System</h3>
+                    <p class="tech-stack">C# • .NET WinForms • SQL Server • Guna UI</p>
+                    <p>A desktop application for managing pharmacy inventory and sales ("Medicine Ghor").</p>
+                </div>
+                <a href="https://github.com/sajid-ahmed-khan/Pharmacy-Management-System-Medicine_Ghor-" target="_blank" class="project-link">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>University Management System</h3>
+                    <p class="tech-stack">Java • MySQL</p>
+                    <p>Comprehensive system for managing university data built with Java.</p>
+                </div>
+                <a href="#" class="project-link" onclick="alert('Project coming soon to GitHub!')">
+                    View Project <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-box">
+                <i class="fas fa-phone"></i>
+                <h4>Phone</h4>
+                <p>+8801762-274750</p>
+            </div>
+            <div class="contact-box">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>sajidahmedkhan27@gmail.com</p>
+            </div>
+            <div class="contact-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <p>Basundhara R/A, Dhaka</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Copyright &copy; 2026 Sajid Ahmed Khan. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
